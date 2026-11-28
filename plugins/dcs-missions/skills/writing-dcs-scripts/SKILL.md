@@ -43,9 +43,19 @@ optional, and `x`/`y`, `route` points, `task`, `payload`, `alt`, `speed` mean th
 
 ## Tasking air groups
 
-**A task on waypoint 1 of an air-started group is ignored**: the aircraft flies the route and
-never attacks; Weapon Free does not fix it (it then attacks whatever it sees, late). The same task
-on waypoint 2, or pushed with `controller:pushTask` after the spawn delay, executes.
+- **The group's main task (`task`) bounds what its tasks can do.** An `AttackUnit` with an
+  anti-radiation `weaponType` never fires from a group whose main task is `Nothing`; the same group
+  with `task = "SEAD"` fires (DCS 2.9.32). Give the group the main task its attack needs.
+- **A task on waypoint 1 of an air-started group is ignored**: the aircraft flies the route and
+  never attacks; Weapon Free does not fix it (it then attacks whatever it sees, late). The same task
+  on waypoint 2, or pushed with `controller:pushTask` after the spawn delay, executes.
+- **A waypoint task starts when its waypoint is reached.** If waypoint 2 ends the route, the attack
+  starts there: an F-16 told to fire a HARM from 70 km flew the whole route with both missiles on.
+  Put waypoint 2 just after the start, carrying the task, and the route on to a third.
+- **The AI picks an anti-radiation target when the attack task starts.** Given while the target's
+  radar is off, the task never fires, even once the radar emits; pushed once the target's
+  `Unit.getRadar()` returns true, it fires within seconds (2.9.32). When the target may be dark,
+  wait for it to emit, then give the task. Which radars the AI fires a HARM at: `facts.md`.
 
 ## Payloads, flags and type names
 
@@ -57,6 +67,11 @@ the wiki for flags, and check `unit:getAmmo()` after spawning.
 
 - Remove event handlers (`world.removeEventHandler`) and spawned groups on every exit path,
   timeouts included.
+- **A shot-down aircraft lingers.** After `S_EVENT_KILL` and `S_EVENT_UNIT_LOST`,
+  `Group.getByName` still returns its group and `isExist()` is true while the wreck falls, with
+  `getAmmo()` empty (2.9.32). To know what it fired, count its `S_EVENT_SHOT`, not the ammo left.
+- `S_EVENT_WEAPON_ADD` fires when an aircraft is born, once per store on its pylons, with a
+  `weapon_name` and no `weapon`: it is not a launch (2.9.32).
 - Keep the id `timer.scheduleFunction` returns, and `timer.removeFunction` it when the work it
   guards ends another way.
 - **Arm timers from the mission's main Lua state, never from a coroutine.** A timer armed inside a

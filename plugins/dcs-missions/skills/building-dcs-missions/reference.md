@@ -40,4 +40,5 @@ that comes with DCS (`miz.py find '"triggerOnce"'`).
 - `payload.pylons[<station number>] = { CLSID = ... }`; `fuel` in kg (internal max in `entry.lua`,
   `M_fuel_max`).
 - Main task (`task`) matches what the waypoint tasks do: `Ground Attack` for Bombing,
-  `CAS`, `SEAD`, `CAP`, `Nothing`…
+  `CAS`, `SEAD`, `CAP`, `Nothing`… A task the main task does not cover may never run: see
+  `writing-dcs-scripts`.
