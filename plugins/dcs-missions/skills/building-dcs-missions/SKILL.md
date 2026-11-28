@@ -104,7 +104,7 @@ No file holds trees or buildings. In order of preference:
 
 | Mistake | Effect | Instead |
 |---|---|---|
-| Attack task on the first waypoint of an air-started group | ignored: see `writing-dcs-scripts` | put it on waypoint 2 (`route[1].tasks`) |
+| Attack task on the first waypoint of an air-started group | ignored: see `writing-dcs-scripts` | put it on waypoint 2 (`route[1].tasks`), just after the start, with the route going on past it |
 | Unit type, CLSID or task field from memory | ME drops the unit or task silently | read it from the sources above |
 | Ground units on a guessed spot | units in a forest or on a slope | a flown spot, or `placement-check` |
 | `weaponType = 2032` for iron bombs | any bomb | 240 iron, 14 guided (`weaponTable`) |
