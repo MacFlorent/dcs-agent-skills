@@ -168,8 +168,8 @@ class ShippedMissions(unittest.TestCase):
 # ── Recipes ─────────────────────────────────────────────────────────────────────────────────────
 
 class ReferenceBuilds(Scratch):
-    """Each fixture's recipe.py builds the same tables as its expected.miz. Not checked in DCS.
-    When a helper changes on purpose, rebuild it:
+    """Each fixture's recipe.py builds the same tables as its expected.miz, a mission checked in
+    DCS. When a helper changes on purpose, rebuild it, then open it in DCS again:
     miz.py build templates/caucasus.miz recipe.py expected.miz --dcs DCS."""
 
     def check(self, fixture):
