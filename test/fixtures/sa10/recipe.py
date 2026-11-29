@@ -1,13 +1,14 @@
 # SA-10 site and an EWR on Caucasus, run by Skynet IADS.
 # Positions are those of "Mozdok SA10" and "Sarmakovo EW Site" in the shipped mission
-# A-10CII_IA_CAUC_Roka Whack-a-Tank.miz.
+# A-10CII_IA_CAUC_Roka Whack-a-Tank.miz, except the EWR: moved 57 m south-south-east, off the slope
+# the Mission Editor flagged it on.
 russia = {"id": 0, "name": "Russia"}
 
 M.gameMaster(1, 1)
 
 # EWR: Skynet finds early-warning radars by unit name ("EW" prefix).
 M.addGroup(side="red", country=russia, category="vehicle", name="EW-Sarmakovo",
-           x=-103728.8, y=714246.7, units=[
+           x=-103782.4, y=714267.0, units=[
                {"type": "1L13 EWR", "heading": 4.765, "name": "EW-Sarmakovo-1L13"}])
 
 # SA-10: Skynet finds SAM sites by group name ("SAM" prefix). Offsets from the 40B6M track radar.
