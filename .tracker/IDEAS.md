@@ -12,8 +12,9 @@ is a mission known to work.
 
 `example` was opened and flown on 2026-11-29 (DCS 2.9.32.30490): the Mission Editor shows its
 groups, tasks, Game Master slot and trigger; in flight both scripts log, the SA-6 ignores the
-invisible MQ-9, and the MQ-9 releases its four GBU-38s on the bombing point. `sa10` is still to
-check.
+invisible MQ-9, and the MQ-9 releases its four GBU-38s on the bombing point. `sa10` was opened
+and started on 2026-11-29 (same version): the build and its trigger are right, and its EWR is
+moved off a slope. Its scripts are stand-ins, so it does not show that Skynet runs.
 
 ## Templates for other maps
 
