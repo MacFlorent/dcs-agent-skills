@@ -94,11 +94,17 @@ describe the `.miz` file.
 
 No file holds trees or buildings. In order of preference:
 
-1. A spot already flown (a group of an earlier mission that stood there).
+1. A spot already flown (a group of an earlier mission that stood there). It proves the unit works
+   there, not that the ground is flat: an EWR copied from a mission shipped with DCS stood on a
+   slope.
 2. A spot checked in the running mission with `placement-check.lua` from `writing-dcs-scripts`. It
    reports surface, slope and buildings, not forests.
 3. When DCS is not running: build anyway, and list each unchecked position (group, x, y) in the
    report for the user to check on the Mission Editor map.
+
+The Mission Editor marks a ground unit on a slope with a red box on its map icon holding two
+figures, roll and pitch, such as `18(1) 6(1)` (DCS 2.9.32). When the user opens the mission, ask
+them to look for these boxes and drag each marked unit until its box goes.
 
 ## Common mistakes
 
