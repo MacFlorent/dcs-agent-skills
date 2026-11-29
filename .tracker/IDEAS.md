@@ -10,6 +10,11 @@ mission has been opened in the Mission Editor or flown. Check them in DCS, fix w
 build further test missions for what the helpers write and nothing checks yet, so the reference
 is a mission known to work.
 
+`example` was opened and flown on 2026-11-29 (DCS 2.9.32.30490): the Mission Editor shows its
+groups, tasks, Game Master slot and trigger; in flight both scripts log, the SA-6 ignores the
+invisible MQ-9, and the MQ-9 releases its four GBU-38s on the bombing point. `sa10` is still to
+check.
+
 ## Templates for other maps
 
 `building-dcs-missions` ships only `caucasus.miz`. Each map needs an empty mission saved by the
