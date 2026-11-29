@@ -203,6 +203,34 @@ class ReferenceBuilds(Scratch):
         self.check("sa10")
 
 
+class Templates(Scratch):
+    """Each template is an empty mission saved by the Mission Editor, named after its map."""
+
+    def test_each_template_is_named_after_its_map(self):
+        for path in sorted((SKILL / "templates").glob("*.miz")):
+            with self.subTest(template=path.name):
+                theatre = entries(path)["theatre"].decode("utf-8").strip()
+                self.assertEqual(path.stem, theatre.lower())
+                self.assertEqual(table(path, "mission")["theatre"], theatre)
+
+    def test_each_template_holds_no_group(self):
+        for path in sorted((SKILL / "templates").glob("*.miz")):
+            with self.subTest(template=path.name):
+                for side in table(path, "mission")["coalition"].values():
+                    for country in side.get("country", {}).values():
+                        groups = [k for k in country if k in
+                                  ("vehicle", "plane", "helicopter", "ship", "static")]
+                        self.assertEqual(groups, [], country.get("name"))
+
+    def test_an_empty_recipe_gives_back_each_template(self):
+        recipe = self.recipe("# nothing\n")
+        for path in sorted((SKILL / "templates").glob("*.miz")):
+            with self.subTest(template=path.name):
+                out = self.dir / "out.miz"
+                mizedit.build(path, recipe).write(out)
+                self.assertEqual(entries(out), entries(path))
+
+
 class Untouched(Scratch):
     def test_an_empty_recipe_gives_back_the_template(self):
         out = self.build(self.recipe("# nothing\n"))
